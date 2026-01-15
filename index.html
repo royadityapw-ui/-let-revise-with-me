@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excretory Products and Their Elimination</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color:#ffffff;
+  overflow:hidden;
+}
+
+/* ===== BACKGROUND VIDEO ===== */
+.bg-video{
+  position:fixed;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+  z-index:-2;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  z-index:-1;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{
+  position:fixed;
+  inset:0;
+  display:none;
+  padding:40px 20px;
+}
+.page.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* ===== TEXT ===== */
+h1{font-size:32px;font-weight:800}
+h2{font-size:26px;font-weight:800}
+p{
+  font-size:18px;
+  line-height:1.6;
+  margin:12px 0;
+}
+.list{
+  font-size:18px;
+  margin-top:10px;
+}
+.imp{
+  background:#ffd700;
+  color:#000;
+  padding:4px 8px;
+  border-radius:6px;
+  font-weight:700;
+  display:inline-block;
+}
+
+/* ===== BUTTON ===== */
+button{
+  margin-top:40px;
+  padding:12px 32px;
+  font-size:16px;
+  font-weight:700;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bg-video.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Let's Revise Excretory Product and Their Elimination</h1>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2 id="h1"></h2>
+  <p id="d1"></p>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2 id="h2"></h2>
+  <div class="list" id="d2"></div>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2 id="h3"></h2>
+  <p id="d3"></p>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h2>Properties of Aminotelic</h2>
+  <div class="list" id="a1"></div>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <h2>Properties of Ureotelic</h2>
+  <div class="list" id="u1"></div>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+  <h2>Properties of uricotelic</h2>
+  <div class="list" id="ur1"></div>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 8 (FINAL MESSAGE) -->
+<div class="page" id="page8">
+  <p>
+    Rishav bhai apan ye krengee bahut jald hee and Tagda production level par krenge<br>
+    with u and under your Guiadence but apan phele abhi Neet par Dhyaan Dete hai...<br>
+    Baas iss year Best Clg mil jyee then apan yehi krengee<br><br>
+    abhi ke liyee sorry&gt;&gt;&gt; love u bhai
+  </p>
+</div>
+
+<script>
+let current=1;
+
+function nextPage(){
+  document.getElementById("page"+current).classList.remove("active");
+  current++;
+  document.getElementById("page"+current).classList.add("active");
+
+  if(current===2){
+    h1.innerText="Animal accumalate what exrectory product";
+    setTimeout(()=>{
+      d1.innerText="Ammonia, urea ,uric acid, Carbon dioxide and some ions";
+    },5000);
+  }
+
+  if(current===3){
+    h2.innerText="What is The Major Product of Nitrogenous waste";
+    setTimeout(()=>{
+      d2.innerHTML="1. ammonia<br>2. urea<br>3. uric acid";
+    },2500);
+  }
+
+  if(current===4){
+    h3.innerText="In how many types animal are categorised on the basis of excretory product";
+    setTimeout(()=>{
+      d3.innerText="Ammonitelic, ureotelic & uricotelic";
+    },2500);
+  }
+
+  if(current===5){
+    setTimeout(()=>{a1.innerHTML+="a. These animal elimanate ammonia usually as ammonium ions via gill surface or body surface<br>";},0);
+    setTimeout(()=>{a1.innerHTML+="b. they reuired maximum water for its removal and they are most toxic<br>";},2500);
+    setTimeout(()=>{a1.innerHTML+="c. its eg- aquatic insect, aquatic amphibians (tadpole and larva) and bony fish<br>";},5000);
+    setTimeout(()=>{a1.innerHTML+="d. kideny do not play any role in removal of ammonia <span class='imp'>IMP</span>";},7500);
+  }
+
+  if(current===6){
+    setTimeout(()=>{u1.innerHTML+="a. They remove urea<br>";},0);
+    setTimeout(()=>{u1.innerHTML+="b.They required less water for removal and it is moderatly toxic<br>";},2500);
+    setTimeout(()=>{u1.innerHTML+="c. 1 lakh time less toxic than ammonia <span class='imp'>IMP</span><br>";},5000);
+    setTimeout(()=>{u1.innerHTML+="d. eg- Terristral amphibians(frog), cartilagenous fish, Mammmals";},7500);
+  }
+
+  if(current===7){
+    setTimeout(()=>{ur1.innerHTML+="a. They elimanate uric acid<br>";},0);
+    setTimeout(()=>{ur1.innerHTML+="B. They require less water for its removal and they are least toxic<br>";},2500);
+    setTimeout(()=>{ur1.innerHTML+="c. Elimanated as pellet or paste form <span class='imp'>IMP</span><br>";},5000);
+    setTimeout(()=>{ur1.innerHTML+="d. eg- Terristral Insects, Reptiles, Bird and land snails";},7500);
+  }
+}
+</script>
+
+</body>
+</html>
+
